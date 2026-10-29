@@ -354,13 +354,6 @@ if Decidim.module_installed? :meetings
   end
 end
 
-if Decidim.module_installed? :budgets
-  Decidim::Budgets.configure do |config|
-    enable_proposal_linking = Decidim::Env.new("BUDGETS_ENABLE_PROPOSAL_LINKING", "auto").default_or_present_if_exists.to_s
-    config.enable_proposal_linking = enable_proposal_linking.present? unless enable_proposal_linking == "auto"
-  end
-end
-
 if Decidim.module_installed? :initiatives
   Decidim::Initiatives.configure do |config|
     creation_enabled = Decidim::Env.new("INITIATIVES_CREATION_ENABLED", "auto").default_or_present_if_exists.to_s
