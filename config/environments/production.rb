@@ -65,7 +65,7 @@ Rails.application.configure do
     :user_name => Decidim::Env.new("SMTP_USERNAME").to_s,
     :password => Decidim::Env.new("SMTP_PASSWORD").to_s,
     :domain => Decidim::Env.new("SMTP_DOMAIN").to_s,
-    :enable_starttls_auto => Decidim::Env.new("SMTP_STARTTLS_AUTO").to_boolean_string,
+    :enable_starttls_auto => Decidim::Env.new("SMTP_STARTTLS_AUTO", true).present?,
     :openssl_verify_mode => "none"
   }
 
@@ -111,5 +111,8 @@ Rails.application.configure do
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
   # Specify redis cache store
-  config.cache_store = :redis_cache_store, { url: ENV.fetch("REDIS_URL", nil) }
+  config.cache_store = :redis_cache_store, {
+    url: ENV.fetch("REDIS_CACHE_URL", "redis://localhost:6379/2"),
+    expires_in: 1.day
+  }
 end
